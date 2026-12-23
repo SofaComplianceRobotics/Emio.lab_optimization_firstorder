@@ -40,15 +40,9 @@ class MLPController(Sofa.Core.Controller):
         self.emio.addData(name="target_Y", type="float", value=-100.0)
         self.emio.addData(name="target_Z", type="float", value=0.0)
         group = "MLP Controller"
-        MyGui.MyRobotWindow.addSettingInGroup(
-            "TCP X", self.emio.target_X, -150.0, 150.0, group
-        )
-        MyGui.MyRobotWindow.addSettingInGroup(
-            "TCP Y", self.emio.target_Y, -200.0, -50.0, group
-        )
-        MyGui.MyRobotWindow.addSettingInGroup(
-            "TCP Z", self.emio.target_Z, -150.0, 150.0, group
-        )
+        MyGui.MyRobotWindow.Settings.addData(label="TCP X", data=self.emio.target_X, min=-150.0, max=150.0, group=group)
+        MyGui.MyRobotWindow.addSettingInGroup(label="TCP Y", data=self.emio.target_Y, min=-200.0, max=-50.0, group=group)
+        MyGui.MyRobotWindow.addSettingInGroup(label="TCP Z", data=self.emio.target_Z, min=-150.0, max=150.0, group=group)
 
     def onAnimateBeginEvent(self, _):
          if self.emio.AssemblyController.done:
@@ -104,11 +98,11 @@ class TargetController(Sofa.Core.Controller):
         self.addData(name="errorY", type="float", value=0)
         self.addData(name="errorZ", type="float", value=0)
         self.addData(name="r2", type="float", value=0)
-        MyGui.PlottingWindow.addData("error", self.error)
-        MyGui.PlottingWindow.addData("errorX", self.errorX)
-        MyGui.PlottingWindow.addData("errorY", self.errorY)
-        MyGui.PlottingWindow.addData("errorZ", self.errorZ)
-        MyGui.PlottingWindow.addData("r2", self.r2)
+        MyGui.PlottingWindow.addData(label="error", data=self.error, subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorX", data=self.errorX, subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorY", data=self.errorY, subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="errorZ", data=self.errorZ, subplotIndex=0)
+        MyGui.PlottingWindow.addData(label="r2", data=self.r2, subplotIndex=1)
 
     def onAnimateBeginEvent(self, _):
         """
